@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #e2c391;
+    color: #271900;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e2c391;
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0e10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #343537;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4d463b;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-primary;
+  }
+
+  .label-caps {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.16em];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-on-primary transition hover:bg-primary-fixed active:scale-[0.99];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-outline-variant px-6 py-3 font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-on-surface transition hover:border-primary hover:text-primary;
+  }
+
+  .card-surface {
+    @apply rounded-sm border border-outline-variant/40 bg-surface-container-low;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-outline-variant/60 bg-surface-container px-3 py-2.5 text-sm text-on-surface placeholder:text-outline/70 focus:border-primary focus:outline-none;
+  }
+
+  .prose-luxe {
+    @apply text-sm leading-7 text-on-surface-variant;
+  }
+  .prose-luxe p + p {
+    @apply mt-4;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-fade-top {
+    background: linear-gradient(to top, rgba(18, 19, 21, 0.95), rgba(18, 19, 21, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

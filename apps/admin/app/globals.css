@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink text-ivory font-sans antialiased;
+  }
+  ::selection {
+    background: #e2c391;
+    color: #271900;
+  }
+  :focus-visible {
+    outline: 2px solid #e2c391;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e0f12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2c3037;
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-panel;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-ink px-3 py-2.5 text-sm text-ivory placeholder:text-muted/60 focus:border-gold focus:outline-none disabled:opacity-60;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-caps text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-xs font-semibold uppercase tracking-caps transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gold text-[#2a1d04] hover:bg-[#f0d4a4];
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-panel-2 text-ivory hover:border-gold/60 hover:text-gold;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:bg-panel-2 hover:text-ivory;
+  }
+  .btn-danger {
+    @apply btn border border-danger/40 bg-danger-bg text-danger hover:border-danger hover:bg-[#4a1b17];
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider;
+  }
+  .badge-success {
+    @apply badge border-success/30 bg-success-bg text-success;
+  }
+  .badge-muted {
+    @apply badge border-line bg-panel-2 text-muted;
+  }
+  .badge-gold {
+    @apply badge border-gold/30 bg-[#2a2314] text-gold;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto rounded-lg border border-line bg-panel;
+  }
+  .data-table {
+    @apply w-full min-w-[760px] border-collapse text-left text-sm;
+  }
+  .data-table thead th {
+    @apply border-b border-line bg-panel-2 px-4 py-3 text-[10px] font-semibold uppercase tracking-caps text-muted;
+  }
+  .data-table tbody td {
+    @apply border-b border-line/60 px-4 py-3 align-middle;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-panel-2/60;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

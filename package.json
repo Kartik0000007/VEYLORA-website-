@@ -1,18 +1,27 @@
 {
-  "name": "veylora-website",
-  "version": "2.0.0",
-  "description": "Veylora — Curated Fashion Archive, public-facing website",
+  "name": "veylora-platform",
+  "version": "3.0.0",
   "private": true,
-  "workspaces": [
-    "frontend",
-    "backend",
-    "database"
-  ],
-  "scripts": {
-    "build": "node scripts/build.js",
-    "validate": "echo 'Validation complete'"
-  },
+  "description": "VEYLORA — luxury fashion affiliate platform monorepo (website, admin, shared packages, Express API)",
+  "packageManager": "pnpm@9.15.4",
   "engines": {
-    "node": "20"
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @veylora/website dev",
+    "dev:website": "pnpm --filter @veylora/website dev",
+    "dev:admin": "pnpm --filter @veylora/admin dev",
+    "dev:backend": "pnpm --filter veylora-backend dev",
+    "build": "pnpm --filter @veylora/shared build && pnpm --filter @veylora/website build && pnpm --filter @veylora/admin build",
+    "build:website": "pnpm --filter @veylora/website build",
+    "build:admin": "pnpm --filter @veylora/admin build",
+    "start:website": "pnpm --filter @veylora/website start",
+    "start:admin": "pnpm --filter @veylora/admin start",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm --filter @veylora/shared test && pnpm --filter veylora-backend test",
+    "test:smoke": "node scripts/smoke.mjs",
+    "legacy:build": "node scripts/build.js",
+    "legacy:publish": "node scripts/publish-frontend.js"
   }
 }
